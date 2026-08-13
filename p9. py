@@ -1,0 +1,27 @@
+from langchain_groq import ChatGroq
+from dotenv import load_dotenv
+
+load_dotenv()
+
+llm = ChatGroq(
+        model="llama-3.1-8b-instant"
+)
+
+topic = "Machine Learning"
+
+prompt = f"""
+Explain the following topic: {topic}
+
+Give the answer in exactly this structure:
+
+1. Short Definition
+2. Three Key Points
+3. One Real-Life Example
+
+Topic: {topic}
+"""
+
+response = llm.invoke(prompt)
+
+print(response.content)
+)
