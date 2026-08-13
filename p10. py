@@ -1,0 +1,69 @@
+from langchain_groq import ChatGroq
+from langchain_mistralai import ChatMistralAI
+from dotenv import load_dotenv
+import os
+
+load_dotenv()
+
+groq_key = os.getenv("GROQ_API_KEY")
+mistral_key = os.getenv("MISTRAL_API_KEY")
+
+if not groq_key:
+    print("Error: GROQ_API_KEY is missing from .env")
+
+    if not mistral_key:
+        print("Error: MISTRAL_API_KEY is missing from .env")
+
+        if not groq_key or not mistral_key:
+            exit()
+
+            try:
+                groq = ChatGroq(
+                            model="llama-3.1-8b-instant"
+                )
+
+                    mistral = ChatMistralAI(
+                                model="mistral-small-2603"
+                    )
+
+                    except Exception as e:
+                        print("Error while loading models:", e)
+                            exit()
+
+                            print("===== Multi-Model Assistant =====")
+                            print("Choose: groq or mistral")
+                            print("Type 'quit' to exit.")
+
+                            while True:
+
+                                model_choice = input("\nChoose model: ").lower()
+
+                                    if model_choice == "quit":
+                                            print("Program ended.")
+                                                    break
+
+                                                        if model_choice not in ["groq", "mistral"]:
+                                                                print("Please choose 'groq' or 'mistral'.")
+                                                                        continue
+
+                                                                            question = input("Enter your question: ")
+
+                                                                                if question.lower() == "quit":
+                                                                                        print("Program ended.")
+                                                                                                break
+
+                                                                                                    try:
+
+                                                                                                            if model_choice == "groq":
+                                                                                                                        response = groq.invoke(question)
+
+                                                                                                                                else:
+                                                                                                                                            response = mistral.invoke(question)
+
+                                                                                                                                                    print("\n===== Response =====")
+                                                                                                                                                            print(response.content)
+
+                                                                                                                                                                except Exception as e:
+                                                                                                                                                                        print("\nError:", e)
+                    )
+                )
